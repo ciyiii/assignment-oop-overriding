@@ -1,0 +1,35 @@
+class Koki:
+    def __init__(self):
+        self.__api = 0 # Private (Pakai Getter Setter)
+
+    # --- GETTER & SETTER ---
+    @property
+    def api(self): return self.__api
+
+    @api.setter
+    def api(self, nilai):
+        if nilai > 10: self.__api = 10 # Maksimal api cuma 10
+        else: self.__api = nilai
+
+    # --- OVERLOADING ---
+    def buat_pesanan(self, bahan1, bahan2=None):
+        if bahan2 is None:
+            print(f"Masak {bahan1} bakar")
+        else:
+            print(f"Masak tumis {bahan1} campur {bahan2}")
+
+    # Fungsi yang akan di-Override
+    def rahasia_dapur(self):
+        print("Resep rahasia standar.")
+
+class KokiBintangLima(Koki):
+    # --- OVERRIDING ---
+    def rahasia_dapur(self):
+        print("Resep rahasia pakai bumbu impor!")
+
+# MAINKAN:
+koki_kita = KokiBintangLima()
+koki_kita.api = 100            # Setter bekerja: api jadi 10, bukan 100.
+koki_kita.buat_pesanan("Ayam") # Overload 1: Bakar
+koki_kita.buat_pesanan("Ayam", "Jamur") # Overload 2: Tumis
+koki_kita.rahasia_dapur()      # Override: Yang muncul resep impor!
